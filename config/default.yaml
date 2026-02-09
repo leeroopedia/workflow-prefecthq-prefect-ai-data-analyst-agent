@@ -1,0 +1,40 @@
+# AI Data Analyst Agent Configuration
+# ------------------------------------
+
+# LLM settings
+llm:
+  model: "openai:gpt-4o"
+  agent_name: "data-analyst-agent"
+  system_prompt: >
+    You are an expert data analyst. Analyze the provided dataset using
+    the available tools. Focus on finding meaningful patterns, anomalies,
+    and actionable insights. Always start by understanding the dataset
+    structure with get_column_info.
+
+# Retry policies for durable execution
+retry:
+  # LLM call retry configuration
+  model:
+    retries: 3
+    retry_delay_seconds: [1.0, 2.0, 4.0]
+    timeout_seconds: 60.0
+  # Tool call retry configuration
+  tool:
+    retries: 2
+    retry_delay_seconds: [0.5, 1.0]
+
+# Anomaly detection settings
+anomaly_detection:
+  threshold: 3.0       # Standard deviations from mean
+  max_results: 10      # Max anomalies to return per column
+
+# Deployment settings
+deployment:
+  name: "ai-data-analyst-deployment"
+  tags: ["ai", "pydantic-ai", "data-analysis"]
+
+# Analysis prompt
+analysis:
+  prompt: >
+    Analyze this sales dataset. Identify patterns, anomalies,
+    and provide recommendations.
